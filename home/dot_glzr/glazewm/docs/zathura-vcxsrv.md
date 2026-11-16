@@ -67,6 +67,15 @@ Get-NetFirewallRule -DisplayName "VcXsrv windows xserver" |
 - If a Windows update or VcXsrv reinstall recreates these rules, run the command
   again. Check with:
   `Get-NetFirewallRule -DisplayName "VcXsrv windows xserver" | Get-NetFirewallAddressFilter`
+  There are four rules (TCP and UDP, each for the Public and Private profiles),
+  and every one must show `172.16.0.0/255.240.0.0`.
+- Check the Private rules too. On 2026-11-16 the two Public rules were
+  restricted, but the two Private rules allowed any remote address
+  (`DeferToUser`). Because VcXsrv runs with `-ac`, anyone on a network Windows
+  marks as Private (e.g. home Wi-Fi) could connect to the display while it ran:
+  read keystrokes and the clipboard, capture windows and inject input. Running
+  the command above again restricted all four. Checking only on a Public network
+  (e.g. eduroam) doesn't show the problem.
 - Caveat: a network that itself uses 172.16–31.x addresses (some office networks
   and hotspots) could reach VcXsrv.
 
