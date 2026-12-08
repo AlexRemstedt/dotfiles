@@ -87,7 +87,7 @@ window_effects:
     transparency:
       # Note: WSLg windows render black/garbled when transparent. WSL GUI apps
       # use VcXsrv instead (docs/zathura-vcxsrv.md).
-      enabled: true
+      enabled: false
       opacity: .95
 
 window_behavior:
@@ -117,6 +117,7 @@ window_behavior:
 workspaces:
   - name: "1"
     keep_alive: true
+    bind_to_monitor: 1
   - name: "2"
     keep_alive: true
     display_name: "term"
@@ -124,14 +125,17 @@ workspaces:
   - name: "3"
     keep_alive: true
     display_name: "zen"
+    bind_to_monitor: 0
   - name: "4"
-    keep_alive: true
     display_name: "obs"
+    bind_to_monitor: 1
   - name: "5"
+    display_name: "mbg"
+    bind_to_monitor: 1 # same screen as term (workspace 2)
   - name: "6"
   - name: "7"
     display_name: "coms"
-
+    bind_to_monitor: 1
   - name: "8"
   - name: "9"
     display_name: ""
@@ -145,10 +149,20 @@ window_rules:
       - window_title: { regex: "^[Cc]laude$" }
   - commands: ["move --workspace 2", "focus --workspace 2"]
     match:
-      - window_title: { regex: "wsl" }
+      - window_process: { equals: "WindowsTerminal" }
   - commands: ["move --workspace 3", "focus --workspace 3"]
     match:
       - window_process: { equals: "zen" }
+
+  # Maritime Business Game dashboards (every page title ends with the tag "#693bb9",
+  # TITLE_TAG in mbg-tools dashboard/build.py).
+  # `make open/prep/map/consult` opens them in a new Zen window. This rule must
+  # stay below the zen rule above so that it wins. It also fires on title
+  # change, which catches the new window once the page has loaded.
+  - commands: ["move --workspace 5", "focus --workspace 5"]
+    match:
+      - window_process: { equals: "zen" }
+        window_title: { regex: " #693bb9 — Zen Browser$" }
 
   - commands: ["move --workspace 4", "focus --workspace 4"]
     match:
@@ -173,6 +187,10 @@ window_rules:
     match:
       - window_process: { equals: "vcxsrv" }
         window_class: { equals: "vcxsrv/x X rl" }
+
+  - commands: ["set-floating"]
+    match:
+      - window_title: { regex: "^Geef je gebruikersnaam en wachtwoord" }
 
   - commands: ["ignore"]
     match:
