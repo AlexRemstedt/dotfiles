@@ -20,13 +20,27 @@
     "lua-lsp@claude-plugins-official": true,
     "claude-code-setup@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": false,
-    "graphify@dead-claude-skills": true
+    "graphify@dead-claude-skills": true,
+    "ponytail@ponytail": true,
+    "claude-mem@thedotmack": true
   },
   "extraKnownMarketplaces": {
     "dead-claude-skills": {
       "source": {
         "source": "github",
         "repo": "deadmade/dead-claude-skills"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/thedotmack/claude-mem.git"
       }
     }
   },
