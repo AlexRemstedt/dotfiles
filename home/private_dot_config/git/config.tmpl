@@ -18,6 +18,9 @@
   path = personal.inc
 [includeIf "hasconfig:remote.*.url:https://github.com/*/**"]
   path = personal.inc
+{{/* Overleaf projects (TU Delft reports) sign with the personal key too. */}}
+[includeIf "hasconfig:remote.*.url:https://git@git.overleaf.com/**"]
+  path = personal.inc
 {{- end }}
 
 {{- if not .ephemeral }}
