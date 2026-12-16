@@ -1,3 +1,4 @@
+{{- /* Claude Code rewrites this file itself (/model, /plugin): copy those changes back by hand, re-add does not work on templates. */ -}}
 {
   "attribution": {
     "commit": "",
@@ -8,20 +9,25 @@
   "permissions": {
     "defaultMode": "acceptEdits"
   },
-  "model": "haiku",
+  "model": {{ if .work }}"haiku"{{ else }}"opus"{{ end }},
   "worktree": {
     "baseRef": "fresh"
   },
   "statusLine": {
     "type": "command",
-    "command": "bash /home/alex/.config/claude/statusline-command.sh"
+    "command": "bash \"$HOME/.config/claude/statusline-command.sh\""
   },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": {{ .work }},
     "pyright-lsp@claude-plugins-official": false,
+{{- if .work }}
     "graphify@dead-claude-skills": true,
+{{- end }}
     "ponytail@ponytail": true,
+{{- if not .work }}
+    "i-have-adhd@i-have-adhd": true,
+{{- end }}
     "claude-mem@thedotmack": true
   },
   "extraKnownMarketplaces": {
@@ -37,10 +43,23 @@
         "repo": "DietrichGebert/ponytail"
       }
     },
+{{- if not .work }}
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+{{- end }}
     "thedotmack": {
       "source": {
+{{- if .work }}
         "source": "git",
         "url": "https://github.com/thedotmack/claude-mem.git"
+{{- else }}
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
+{{- end }}
       }
     }
   },
@@ -51,7 +70,14 @@
     },
     "claude-haiku-4-5": {
       "effortLevel": "low"
+{{- if .work }}
     }
+{{- else }}
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+{{- end }}
   },
   "tui": "fullscreen",
   "theme": "auto",
