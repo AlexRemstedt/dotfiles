@@ -7,9 +7,13 @@ if [[ -z $selected ]]; then
   exit 0
 fi
 
-# Unknown entries are remembered as commands; move them to ~/.tmux-cht-languages by hand if needed.
+# Unknown entries are remembered as commands; move them to the languages list by hand if needed.
 if ! grep -qsxF "$selected" ~/.tmux-cht-languages ~/.tmux-cht-command; then
   echo "$selected" >>~/.tmux-cht-command
+  # The list is managed by chezmoi: add it to the source too, or the next apply drops it.
+  if src=$(chezmoi source-path ~/.tmux-cht-command 2>/dev/null); then
+    echo "$selected" >>"$src"
+  fi
 fi
 
 read -rp "Enter Query: " query
