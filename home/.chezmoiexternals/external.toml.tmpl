@@ -123,9 +123,12 @@ url = "https://raw.githubusercontent.com/ThePrimeagen/tmux-sessionizer/refs/head
 refreshPeriod = "168h"
 executable = true
 
-[".local/src/tuido"]
-type = "git-repo"
-url = "git@github.com:AlexRemstedt/tuido.git"
+[".local/bin/tuido"]
+type = "archive-file"
+url = {{ gitHubLatestReleaseAssetURL "AlexRemstedt/tuido" (printf "tuido-*-%s-unknown-linux-musl.tar.gz" $arch) | quote }}
+path = "tuido"
+executable = true
+refreshPeriod = "168h"
 
 {{- if .personal }}
 [".local/share/quarto"]
