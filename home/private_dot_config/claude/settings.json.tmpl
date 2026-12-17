@@ -1,4 +1,7 @@
-{{- /* Claude Code rewrites this file itself (/model, /plugin): copy those changes back by hand, re-add does not work on templates. */ -}}
+{
+  {- /* Claude Code rewrites this file itself (/model, /plugin): copy those changes back by hand, re-add does not work on templates. */ -
+  }
+}
 {
   "attribution": {
     "commit": "",
@@ -9,7 +12,16 @@
   "permissions": {
     "defaultMode": "acceptEdits"
   },
-  "model": {{ if .work }}"haiku"{{ else }}"opus"{{ end }},
+  "model": {
+    { if .work
+    }
+  }"haiku"{
+    { else
+    }
+  }"opus"{
+    { end
+    }
+  },
   "worktree": {
     "baseRef": "fresh"
   },
@@ -19,15 +31,30 @@
   },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": {{ .work }},
+    "claude-code-setup@claude-plugins-official": {
+      { .work
+      }
+    },
     "pyright-lsp@claude-plugins-official": false,
-{{- if .work }}
+    {
+      {- if .work
+      }
+    }
     "graphify@dead-claude-skills": true,
-{{- end }}
+    {
+      {- end
+      }
+    }
     "ponytail@ponytail": true,
-{{- if not .work }}
+    {
+      {- if not .work
+      }
+    }
     "i-have-adhd@i-have-adhd": true,
-{{- end }}
+    {
+      {- end
+      }
+    }
     "claude-mem@thedotmack": true
   },
   "extraKnownMarketplaces": {
@@ -43,23 +70,36 @@
         "repo": "DietrichGebert/ponytail"
       }
     },
-{{- if not .work }}
+    {
+      {- if not .work
+      }
+    }
     "i-have-adhd": {
       "source": {
         "source": "github",
         "repo": "ayghri/i-have-adhd"
       }
     },
-{{- end }}
+    {
+      {- end
+      }
+    }
+{
+      {- if .work
+      }
+    }
+{
+      {- else
+      }
+    }
     "thedotmack": {
       "source": {
-{{- if .work }}
-        "source": "git",
-        "url": "https://github.com/thedotmack/claude-mem.git"
-{{- else }}
         "source": "github",
         "repo": "thedotmack/claude-mem"
-{{- end }}
+      }
+    }
+{
+      {- end
       }
     }
   },
@@ -69,20 +109,28 @@
       "effortLevel": "medium"
     },
     "claude-haiku-4-5": {
-      "effortLevel": "low"
-{{- if .work }}
+      "effortLevel": "low"{
+        {- if .work
+        }
+      }
     }
-{{- else }}
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "high"
+{
+      {- else
+      }
     }
-{{- end }}
   },
-  "tui": "fullscreen",
-  "theme": "auto",
-  "editorMode": "vim",
-  "terminalProgressBarEnabled": true,
-  "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true
+  "claude-opus-5-5": {
+    "effortLevel": "high"
+  }
+{
+    {- end
+    }
+  }
+},
+"tui": "fullscreen",
+"theme": "auto",
+"editorMode": "vim",
+"terminalProgressBarEnabled": true,
+"remoteControlAtStartup": true,
+"agentPushNotifEnabled": true
 }
