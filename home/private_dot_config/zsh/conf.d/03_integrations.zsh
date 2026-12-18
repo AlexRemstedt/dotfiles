@@ -1,5 +1,8 @@
 eval "$(sheldon source)"
 
+# Completion files from externals (e.g. _tldr).
+fpath=("${XDG_DATA_HOME}/zsh/site-functions" $fpath)
+
 autoload -Uz compinit
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/zcompcache"
 compinit -Cd "${XDG_CACHE_HOME}/zsh/zcompdump"
@@ -11,8 +14,6 @@ compinit -Cd "${XDG_CACHE_HOME}/zsh/zcompdump"
 (( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
 
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
-
-(( $+commands[tldr] )) && eval "$(tldr --print-completion zsh)"
 
 (( $+commands[gh] )) && eval "$(gh completion -s zsh)"
 
